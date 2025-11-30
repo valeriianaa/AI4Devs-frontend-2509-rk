@@ -1,0 +1,247 @@
+/**
+ * Kanban Board Styles
+ * Responsive styling for the Kanban board and its components
+ */
+
+/* ========== Kanban Board Container ========== */
+.kanban-board-container {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1rem 0;
+}
+
+.kanban-board {
+  display: flex;
+  gap: 1rem;
+  min-height: 400px;
+  padding-bottom: 1rem;
+}
+
+/* Loading and Empty States */
+.kanban-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  text-align: center;
+}
+
+/* ========== Kanban Column ========== */
+.kanban-column {
+  min-width: 280px;
+  max-width: 320px;
+  flex-shrink: 0;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Drop target states */
+.kanban-column--can-drop {
+  background-color: #e8f4f8;
+  border: 2px dashed #007bff;
+}
+
+.kanban-column--drop-active {
+  background-color: #d1e7f5;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+  border: 2px solid #007bff;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background-color: #f0f0f0;
+  border-bottom: 2px solid #e0e0e0;
+  border-radius: 8px 8px 0 0;
+}
+
+.column-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+}
+
+.candidate-count {
+  font-size: 12px;
+  padding: 0.25rem 0.5rem;
+}
+
+.column-content {
+  padding: 0.75rem;
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(100vh - 300px);
+}
+
+.empty-column {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.empty-column p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* ========== Candidate Card ========== */
+.candidate-card {
+  margin-bottom: 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  cursor: move;
+}
+
+.candidate-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Dragging state */
+.candidate-card--dragging {
+  opacity: 0.5;
+  cursor: grabbing;
+}
+
+.candidate-card:last-child {
+  margin-bottom: 0;
+}
+
+.candidate-card .card-body {
+  padding: 1rem;
+}
+
+.candidate-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+/* ========== Score Indicator ========== */
+.score-indicator {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.score-dot {
+  font-size: 10px;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.score-dot.filled {
+  color: #28a745;
+}
+
+.score-dot.empty {
+  color: #e0e0e0;
+}
+
+/* ========== Responsive Design ========== */
+
+/* Tablets and smaller desktops */
+@media (max-width: 992px) {
+  .kanban-column {
+    min-width: 250px;
+    max-width: 280px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 767px) {
+  .kanban-board-container {
+    overflow-x: visible;
+  }
+
+  .kanban-board {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .kanban-column {
+    min-width: 100%;
+    max-width: 100%;
+    flex-shrink: 1;
+  }
+
+  .column-content {
+    max-height: none;
+  }
+
+  .candidate-card {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .column-header {
+    padding: 0.75rem;
+  }
+
+  .column-title {
+    font-size: 13px;
+  }
+
+  .candidate-name {
+    font-size: 14px;
+  }
+
+  .candidate-card .card-body {
+    padding: 0.75rem;
+  }
+}
+
+/* ========== Accessibility ========== */
+.candidate-card:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.score-indicator:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ========== Print Styles ========== */
+@media print {
+  .kanban-board {
+    flex-direction: column;
+  }
+
+  .kanban-column {
+    min-width: 100%;
+    max-width: 100%;
+    page-break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .candidate-card {
+    box-shadow: none;
+    border: 1px solid #000;
+  }
+
+  .candidate-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
